@@ -337,7 +337,7 @@ def disp_trim(data, length):
     """
     Trim a string which may contain ANSI control characters.
     """
-    if len(data) == disp_len(data):
+    if '\x1b' not in data and len(data) == disp_len(data):
         return data[:length]
 
     ansi_present = bool(RE_ANSI.search(data))
