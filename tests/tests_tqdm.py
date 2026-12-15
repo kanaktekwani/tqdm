@@ -170,6 +170,16 @@ def test_format_num():
     assert format_num(-0.1234) == '-0.123'
 
 
+def test_format_meter_colored_wide_description():
+    # Nine double-width characters offset the nine invisible ANSI characters,
+    # so the string length equals its display width despite the escape codes.
+    green, reset = '\x1b[32m', '\x1b[0m'
+    desc = green + '界' * 9 + reset
+    for width in (4, 5, 18):
+        meter = tqdm.format_meter(1, 2, 1, ncols=width, prefix=desc, bar_format='{desc}')
+        assert meter == green + '界' * (width // 2) + reset
+
+
 def test_format_meter():
     format_meter = tqdm.format_meter
 
